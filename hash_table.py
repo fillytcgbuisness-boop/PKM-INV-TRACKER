@@ -15,36 +15,39 @@ class HashTable:
                                  #if u make self.size bigger
 
 
- #insert function
+ #insert function adjusted for paralel chaining
     def insert(self, card_name, product):
-        index = self.hash_function(card_name) #finds index by running hash function
+        index = self.hash_function(card_name)
+        bucket = self.buckets[index]
 
-        #check if bucket is empty, if it contains same card
-        if self.buckets[index] is None:
-            self.buckets[index] = (card_name, [product])
-
-        elif self.buckets[index][0] == card_name:
-            self.buckets[index][1].append(product) #add another product to existing list
+        if bucket is None:
+            self.buckets[index] = [(card_name, [product])] #if bucket empty simply add card
 
         else:
-            self.buckets[index] = (card_name, [product])
+            for entry in bucket: #for every entry in the bucket check if the 0 index is the 
+                if entry[0] == card_name:
+                    entry[1].append(product) #adds card to quanitity
+                    return
+            #if the loop returns this line wont play whereas if the loop wont return
+            #add new item to bucket
+            bucket.append((card_name, [product]))
+
+
 
     #search function
     def search(self, card_name):
         index = self.hash_function(card_name)
-
         bucket = self.buckets[index]
 
         #checks if bucket is empty then checks if bucket contains the 
         #cardname being searched for then it returns bucket if found
-        if bucket is not None and bucket[0] == card_name:
-            return bucket[1]
+        if bucket is None:
+            return []
+        for entry in bucket:
+            if entry[0] == card_name:
+                return entry[1]
+        return
 
-        else:
-            return [] #else returns empty list
-
-
-table = HashTable()
-
-print(table.hash_function("CAT"))
-print(table.hash_function("PIKACHU"))
+    #genuinely i feel so smart after making this because i lowkey understand
+    #how it works 10x better now im a very visual learner and i can now
+    #visualise the hash tables alot easier.

@@ -61,18 +61,41 @@ while True: #runs loop forever till told to stop
 
 #search algo
     elif choice == "3":
-        card_name = input("Enter card name to search: ")
+        print("\n=== SEARCH PRODUCTS ===")
+        print("1. Exact card name")
+        print("2. Partial card name")
+        print("3. Set name")
+        print("4. Category")
 
-        results = hash_table.search(card_name) #using search function
+        search_choice = input("Choose search type: ")
+        search_term = input("Enter search term: ")
 
-        if results: 
-            print("\n=== SEARCH RESULTS ===")
+        if search_choice == "1":
+            results = hash_table.search(search_term)
 
-            for product in results:
-                print(product) #if item found this prints it
+        elif search_choice == "2":
+            results = inventory.search_by_name(search_term)
+
+        elif search_choice == "3":
+            results = inventory.search_by_set(search_term)
+
+        elif search_choice == "4":
+            results = inventory.search_by_category(search_term)
 
         else:
+            print("Invalid search option.")
+            continue
+
+        if results:
+            print("\n=== SEARCH RESULTS ===")
+            for product in results:
+                print(product)
+        else:
             print("No matching products found.")
+
+    elif choice == "4":
+        print("\nClosing inventory manager")
+        break
 
         
 #close inv duh
