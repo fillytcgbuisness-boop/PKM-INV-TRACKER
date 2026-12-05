@@ -1,9 +1,10 @@
 from product import Product
 from inventory import Inventory
+from hash_table import HashTable
 
-#creates inventory
+#creates inventory and has table
 inventory = Inventory()
-
+hash_table = HashTable()
 #function that validates inputs
 #prompts fetches the prompt being asked number type would fetch : int, float, ect
 def get_number(prompt, number_type):
@@ -19,12 +20,13 @@ def get_number(prompt, number_type):
         except ValueError: #if there is an error with the data type
             print("Invalid input. Please enter a number.")
 
-#making main menu
+#making main menu / main loop
 while True: #runs loop forever till told to stop
     print("\n===== POKEMON INVENTORY MANAGER =====")
     print("1. Add product")
     print("2. Display inventory")
-    print("3. Exit")
+    print("3. Search")
+    print("4. Exit")
 
     choice = input("\nChoose an option: ")
 
@@ -48,15 +50,33 @@ while True: #runs loop forever till told to stop
 
 
         inventory.add_product(product)
+        hash_table.insert(product.name, product)
         print("\nProduct added")
 
-    #display inventory duhhh
+#display inventory duhhh
     elif choice == "2":
         print("\n=== YOUR INVENTORY ===")
         inventory.display_inv()
 
-    #close inv duh
+
+#search algo
     elif choice == "3":
+        card_name = input("Enter card name to search: ")
+
+        results = hash_table.search(card_name) #using search function
+
+        if results: 
+            print("\n=== SEARCH RESULTS ===")
+
+            for product in results:
+                print(product) #if item found this prints it
+
+        else:
+            print("No matching products found.")
+
+        
+#close inv duh
+    elif choice == "4":
         print("\nClosing inventory manager")
         break 
 
