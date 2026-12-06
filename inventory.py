@@ -35,3 +35,46 @@ class Inventory:
                 results.append(product)
 
         return results
+
+        # same search but  categorys
+    def search_by_category(self, search_term):
+        results = []
+
+        for product in self.products:
+            if search_term.lower() in product.category.lower():
+                results.append(product)
+
+        return results
+    
+    
+    #udates information about existing product
+    def update_product(self, product, field, new_value):
+
+        if field == "name":
+            product.name = new_value
+
+        elif field == "set_name":
+            product.set_name = new_value
+
+        elif field == "category":
+            product.category = new_value
+
+        elif field == "sku":
+            product.sku = new_value
+
+        elif field == "quantity":
+            product.quantity = new_value
+
+        elif field == "purchase_price":
+            product.purchase_price = new_value
+
+        elif field == "market_value":
+            product.market_value = new_value
+
+    #delete product from inv
+    def delete_product(self, product):
+        if product in self.products:
+            self.products.remove(product)
+            return True
+
+        return False
